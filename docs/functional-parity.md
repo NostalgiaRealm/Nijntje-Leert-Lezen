@@ -16,6 +16,19 @@ What was checked, what differs from the 2003 CD-ROM and what is still open. Full
 Browsers and packages: Playwright Chromium, Firefox and WebKit, phone screens in Chromium and WebKit, Chrome on an Android emulator, the Linux
 packages, and the Windows packages under Wine. Results per check: [validation.md](validation.md).
 
+**Simulated mobile lines** (`tools/check-slow.mjs`, empty cache, opening film, menus, two questions with every line heard, 20 seconds of a film):
+
+| Line | Browser | Sound heard | Lost | Film, 20 seconds |
+|---|---|---|---|---|
+| 4G: 70 ms, 12 Mbit/s | Chromium | 68 s | 0 ms | no stalls, starts after 14 s |
+| 4G | Firefox | 68 s | 0 ms | no stalls, 14 s |
+| 4G | WebKit | 68 s | 0 ms | no stalls, 14 s |
+| 3G: 200 ms, 3 Mbit/s | Chromium | 67 s | 0 ms | no stalls, 32 s |
+
+The time before the film starts includes the page that introduces it. A film is downloaded whole before it plays.
+
+These are simulated lines on a local server, not a real phone on a mobile network.
+
 **Not tested:** native Windows, macOS (never started), a real phone or tablet, Safari on Apple hardware, a real controller, a real printer.
 
 ## Deliberate differences

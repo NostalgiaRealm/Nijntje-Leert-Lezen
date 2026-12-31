@@ -9,6 +9,8 @@ part list and the copy command). They are newer here: **start a new port of a pa
 |---|---|
 | `source/cdweb/compat.js` | `TGotoLabel` for a Flash object. Ruffle has no such function, and the page library showed its error on screen. The film is loaded again without the `stop()` of its first frame, then once more as it was |
 | `source/cdweb/compat.js` | skipping a spoken line also stops it when the film is wider than 20 pixels and not in `#Q_Tip`: the film is recognised by its address |
+| `source/cdweb/host.js`, `source/web/main.js` | a film that does not play from memory (mp4 in WebKit on Linux) plays from its own address |
+| `tools/check-slow.mjs` | sound and film on simulated 4G and 3G: counts holes at every buffer Ruffle hands to the speaker; `--block` proves that the check can fail |
 | `tools/build.mjs` | `asked`: leaves out recordings that no page or script names (14.5 MB here) |
 | `tools/build.mjs` | an alias in `extra` for a file whose name the disc misspells |
 | `source/web/` | a start screen with one button for a disc with one language |
@@ -19,6 +21,7 @@ part list and the copy command). They are newer here: **start a new port of a pa
 
 ## Learned here
 
+- `git push` of 170 MB to GitLab hung for hours without a message. `git -c http.version=HTTP/1.1 -c http.postBuffer=536870912 push` took 12 seconds. Use a time limit.
 - Compare `param movie` with `embed src` on every page: Internet Explorer read the first, Ruffle reads the second inside an `object`. Two pages differed.
 - `intraQuest` has two versions: the engine is in `lib/core/ext/` here and in `lib/dynapi/ext/` in the sister game. The patterns for `Q` are the same.
 - Look inside HTML comments before calling a link broken. All broken links here were in comments or on pages nothing leads to.

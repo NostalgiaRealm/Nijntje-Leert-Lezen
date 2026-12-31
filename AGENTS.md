@@ -44,6 +44,8 @@ opens the disc's own first page. The pages run unchanged at real addresses under
 
 - Original discs are read-only. Never write in `/mnt/Storage/Cloud/YouTube/Games/` except the game's `Tools/` folder.
 - No sound or window on the desktop: `references/quiet-audio/quiet-audio` and a hidden display.
+- A download may never stop the game or its sound (`preferences/sound-while-loading.md`). Packs and films come in with `fetch`, whole, before they
+  play: keep it that way, and run `tools/check-slow.mjs` after a change to loading or sound.
 - A relative address set from code counts from the page whose code started it. Call into an original page through its own
   timer or event, never straight from the page around it.
 - Places where Internet Explorer laid a page out differently stand in `LAYOUT` in `source/game.js`.

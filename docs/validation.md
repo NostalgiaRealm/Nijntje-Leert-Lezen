@@ -17,7 +17,8 @@ changed setting, everything closed and opened again.
 | Screens | `npm run check:screens` | 85 screens compared with the original, see below |
 | Busy server | `node tools/kit/check-limit.mjs` | played through with 8 requests per 4 seconds: 429, 429 with `Retry-After`, 503; and with answers cut in half. 10 requests to the start screen and 33 in all without a limit |
 | Website update | `node tools/kit/check-upgrade.mjs --old … --new dist/web` | passed in Chromium. There is no earlier release, so this build was presented as 0.9.0 first |
-| Speed | `node tools/kit/check-speed.mjs` | not measured yet |
+| Speed | `node tools/kit/check-speed.mjs` | 0.46 ms of processor time per picture (4 ms or less is enough); memory level at 17 MB over repeated play. The computer was not quiet (43% busy) |
+| Sound on a slow line | `node tools/check-slow.mjs`, `--engine firefox`, `webkit` | 5 of 5 on 4G in Chromium, Firefox and WebKit and on 3G in Chromium: 0 ms of sound lost. With blocking reads put in (`--block`, 3G) it lost 8 seconds and failed, as it should |
 | Android | `node tools/kit/check-android.mjs` | passed in Chrome 159 on an Android 15 emulator with real taps: five questions, phone turned, closed and opened again |
 | Linux packages | `node tools/kit/check-app.mjs --exe FILE` | 6 of 6 for the tar.gz and the AppImage; nothing asked from outside the app |
 | Windows packages | `tools/kit/check-wine.sh SETUP ZIP NEW_FOLDER` | setup and zip under Wine 11.23: visible first screen at both cold starts, the round played, closed and played again with the setting kept |
@@ -39,7 +40,12 @@ were photographed again: their example picture had come out garbled on the emula
 - Skipping a spoken line went on to the next step, while the voice went on talking. It stops now.
 - `p00405032.htm` names one film with a typing mistake. The build adds the film under that name too.
 - A thin coloured line showed at the right on phones: the edge of the film in which Miffy walks. Seen on the Android emulator. Three pixels of its edge
-  are now left out. Browsers, packages and question screens were checked again after that; Android, the busy server and the update check ran just before.
+  are now left out.
+- In WebKit on Linux the films stayed black: that browser plays no mp4 from memory. The film now plays from its own address when the copy in memory
+  fails. WebKit also asks for one press on the film when the last press was too long ago.
+
+After the last change (the film fix) these were repeated on the released files: browsers, phone screens, controls, busy server, slow line, Linux and
+Windows packages. Not repeated: Android, installed browsers, the update check, screens, speed, every activity to its end.
 
 ## Unresolved
 

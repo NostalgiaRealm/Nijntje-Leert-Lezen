@@ -33,7 +33,13 @@ export function createHost({ frame, flash, cookies, packs, folder, film, pixelRa
     async film(path, video) {
       for (const v of videos) if (!v.isConnected) videos.delete(v);
       videos.add(video); video.volume = level;
-      try { video.src = await film(folder(path)); if (!paused) await video.play(); } catch (error) { on.film(error, video); }
+      let last = false; const play = () => paused || video.play().catch((error) => { if (last || error.name !== 'NotSupportedError') on.film(error, video); });
+      try {
+        const { own, address } = await film(folder(path));
+        // WebKit on Linux plays no mp4 from memory. The browser has just fetched the file, so its address plays from the cache.
+        video.addEventListener('error', () => { last = true; video.src = address; play(); }, { once: true });
+        video.src = own; play();
+      } catch (error) { on.film(error, video); }
     },
     open: on.open, print: on.print, message: on.message, error: on.error, spoken: on.spoken, opened: on.opened, ready: on.ready, key: on.key, pressed: on.pressed,
     // For the game page itself:
