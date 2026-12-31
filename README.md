@@ -1,6 +1,6 @@
 # Nijntje Leert Lezen (2003) in the browser
 
-**Tested (1.0.0):** played on this release: letters with five right answers in Chromium, Firefox and WebKit, on phone screens, in Chrome on an Android emulator, in the Linux packages and in the Windows packages under Wine. In Chromium: all twelve question sets, twelve jigsaws and four colouring pictures to their end, the four films watched to their end, and every other page opened. 85 screens were compared with the original on Windows 98. Not tested: native Windows, macOS, real phones and tablets, a real controller, a real printer.
+**Tested (1.0.1 and the builds just before it):** played: letters with five right answers in Chromium, Firefox and WebKit, on phone screens, in Chrome on an Android emulator, in the Linux packages and in the Windows packages under Wine. In Chromium: all twelve question sets, twelve jigsaws and four colouring pictures to their end, the four films watched to their end, and every other page opened. 85 screens were compared with the original on Windows 98. Not tested: native Windows, macOS, real phones and tablets, a real controller, a real printer.
 
 A Dutch PC CD-ROM for young children with Dick Bruna's nijntje (Miffy), produced by Palm Plus Multimedia in 2003. Children learn letters and first words in four themes with nijntje, Boris and Betje, solve twelve word jigsaws, colour four pictures and watch four films. No edition in another language was found.
 

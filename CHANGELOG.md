@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (31 December 2026)
+
+- WebKit browsers on Linux could crash after going from one film to the next. They now play a film from its own address first. Nothing changes in other browsers.
+
 ## 1.0.0 (31 December 2026)
 
 First release. Nijntje Leert Lezen (2003) runs in desktop and mobile browsers and as an app for Windows, Linux and macOS.

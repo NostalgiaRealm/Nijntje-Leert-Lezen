@@ -9,7 +9,7 @@ part list and the copy command). They are newer here: **start a new port of a pa
 |---|---|
 | `source/cdweb/compat.js` | `TGotoLabel` for a Flash object. Ruffle has no such function, and the page library showed its error on screen. The film is loaded again without the `stop()` of its first frame, then once more as it was |
 | `source/cdweb/compat.js` | skipping a spoken line also stops it when the film is wider than 20 pixels and not in `#Q_Tip`: the film is recognised by its address |
-| `source/cdweb/host.js`, `source/web/main.js` | a film that does not play from memory (mp4 in WebKit on Linux) plays from its own address |
+| `source/cdweb/host.js`, `source/web/main.js` | a film that does not play from memory (mp4 in WebKit on Linux) plays from its own address. WebKit on Linux takes the address first: trying the memory first could crash the tab. `tools/check-films.mjs` opens every film. Both from *Nijntje Speelt met Cijfers* |
 | `tools/check-slow.mjs` | sound and film on simulated 4G and 3G: counts holes at every buffer Ruffle hands to the speaker; `--block` proves that the check can fail |
 | `tools/build.mjs` | `asked`: leaves out recordings that no page or script names (14.5 MB here) |
 | `tools/build.mjs` | an alias in `extra` for a file whose name the disc misspells |

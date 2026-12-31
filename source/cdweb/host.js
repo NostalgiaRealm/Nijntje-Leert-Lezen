@@ -36,9 +36,10 @@ export function createHost({ frame, flash, cookies, packs, folder, film, pixelRa
       let last = false; const play = () => paused || video.play().catch((error) => { if (last || error.name !== 'NotSupportedError') on.film(error, video); });
       try {
         const { own, address } = await film(folder(path));
-        // WebKit on Linux plays no mp4 from memory. The browser has just fetched the file, so its address plays from the cache.
-        video.addEventListener('error', () => { last = true; video.src = address; play(); }, { once: true });
-        video.src = own; play();
+        // From memory, or from its own address when that fails. WebKit on Linux plays no mp4 from memory and can crash after trying: address first.
+        const [first, second] = /^Apple/.test(navigator.vendor) && /^Linux/.test(navigator.platform) ? [address, own] : [own, address];
+        video.addEventListener('error', () => { last = true; video.src = second; play(); }, { once: true });
+        video.src = first; play();
       } catch (error) { on.film(error, video); }
     },
     open: on.open, print: on.print, message: on.message, error: on.error, spoken: on.spoken, opened: on.opened, ready: on.ready, key: on.key, pressed: on.pressed,
