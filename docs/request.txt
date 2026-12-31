@@ -1,0 +1,32 @@
+Port Nijntje Leert Lezen (2003, PC) to the browser and to Windows, Linux and macOS
+==================================================================================
+
+Rick asked (30 December 2026): "Port these games into separate ports. Check first if there's overlap between them"
+(seven Nijntje folders). This is the port of one of them, in one chat of its own (31 December 2026).
+
+Project folder: /home/rick/Documents/Rebuilds/Nijntje Leert Lezen (2003, PC)
+Shared rules:   /home/rick/Documents/Work/Ports/AGENTS.md and every file in preferences/ next to it.
+The shared rules win over this file. They hold the standing permission to publish.
+Base:           /home/rick/Documents/Rebuilds/Nijntje Speelt met Cijfers (2003, PC), read-only; its docs/reuse.md.
+
+Goal
+----
+Complete the whole port: recover the pages and scripts, implement, fix, test, publish and check it live. Test to the
+shared scope (preferences/functional-parity.md), not full parity. Compare every original screen, including the ending
+(preferences/original-screen-comparison.md). Finished means:
+- live at https://games.nostalgiarealm.com/nijntjeleertlezen/,
+- its Ready to Play card is published in every website language, with an active gameplay screenshot and no version,
+- Windows, Linux and macOS downloads and the recovered source are released on GitHub NostalgiaRealm and GitLab
+  Nostalgia_Realm (Nijntje-Leert-Lezen),
+- all of that is checked signed out.
+A permission check that blocks a step is never worked around: finish the rest and ask Rick. Steps that need sudo on the
+server go into one script that Rick runs.
+
+This game
+---------
+- Only a Dutch edition was found (archive.org, web and GitHub searches of 31 December 2026).
+- The original pages run unchanged through the service worker and Ruffle. Needed of its own: source/game.js, page
+  patterns, packOf per level and activity, four AVI films converted, art, texts, icon and tests.
+- Representative activity: one level's question pages to the end, a setting kept after a restart. Smoke-load the rest.
+  Watch the four films.
+- Improvements go to docs/reuse.md and references/shared-parts.md.

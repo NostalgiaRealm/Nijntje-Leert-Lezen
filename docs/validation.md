@@ -1,0 +1,47 @@
+# Validation
+
+How to repeat each check, and the results of 31 December 2026 for 1.0.0. Start everything that can sound through `quiet-audio` (AGENTS.md).
+"Passed" covers what the check does and no more. Summary and differences: [functional-parity.md](functional-parity.md).
+
+The kit checks play the same round: main menu, letters, theme 1, the first film skipped, five questions right, the step up in level, a
+changed setting, everything closed and opened again.
+
+| Check | Command | Result |
+|---|---|---|
+| Browsers | `node tools/kit/check-browsers.mjs` | passed in Playwright Chromium, Firefox and WebKit |
+| Installed browsers | `node tools/kit/check-installed.mjs chrome`, and `firefox` | passed in Chrome 159 and Firefox 162 on Fedora |
+| Phone screens | `check-browsers.mjs --engines webkit,chromium --phone`, turned halfway | passed |
+| Controls | `node tools/check-controls.mjs` | 32 of 32 in Chromium: touch cursor, simulated controller, pause with silence, skip with the voice stopping, F9, printing one page, leaving and starting again |
+| Activities to the end | `node tools/check-play.mjs` | 67 of 67: 12 question sets, 12 jigsaws, 4 colouring pictures to their end, 39 other pages opened |
+| Films | watched by a script that took a picture every 20 seconds | all four from start to end, with sound, then on to the next page |
+| Screens | `npm run check:screens` | 85 screens compared with the original, see below |
+| Busy server | `node tools/kit/check-limit.mjs` | played through with 8 requests per 4 seconds: 429, 429 with `Retry-After`, 503; and with answers cut in half. 10 requests to the start screen and 33 in all without a limit |
+| Website update | `node tools/kit/check-upgrade.mjs --old … --new dist/web` | passed in Chromium. There is no earlier release, so this build was presented as 0.9.0 first |
+| Speed | `node tools/kit/check-speed.mjs` | not measured yet |
+| Android | `node tools/kit/check-android.mjs` | passed in Chrome 159 on an Android 15 emulator with real taps: five questions, phone turned, closed and opened again |
+| Linux packages | `node tools/kit/check-app.mjs --exe FILE` | 6 of 6 for the tar.gz and the AppImage; nothing asked from outside the app |
+| Windows packages | `tools/kit/check-wine.sh SETUP ZIP NEW_FOLDER` | setup and zip under Wine 11.23: visible first screen at both cold starts, the round played, closed and played again with the setting kept |
+| macOS packages | made by `tools/kit/dist-mac.mjs` | signatures and contents compared. **Never started** |
+
+## Screens
+
+The CD-ROM ran in Internet Explorer 5 with its own Flash Player 6 on Windows 98 (86Box, 800 x 600, 16-bit colour). `tools/original/tour.htm`
+walked past the screens, and `tour.mjs` past the same screens in the port. For pages that move, the port took a series and
+the picture of the same moment was kept. `docs/screens.json` lists every screen, its pictures and each deliberate difference.
+
+Found and corrected this way: the spread of the icons on the parents' first page and an arrow in the wrong column on two others. Four jigsaws
+were photographed again: their example picture had come out garbled on the emulated PC, once, while the file on the disc is whole.
+
+## Found while playing
+
+- A balloon that should rise beside the questions stood still, and the page library showed "TGotoLabel is not a function". Ruffle cannot be sent to
+  a label from outside; `source/cdweb/compat.js` now does that.
+- Skipping a spoken line went on to the next step, while the voice went on talking. It stops now.
+- `p00405032.htm` names one film with a typing mistake. The build adds the film under that name too.
+- A thin coloured line showed at the right on phones: the edge of the film in which Miffy walks. Seen on the Android emulator. Three pixels of its edge
+  are now left out. Browsers, packages and question screens were checked again after that; Android, the busy server and the update check ran just before.
+
+## Unresolved
+
+The colours inside the four films. The port shows the colours that FFmpeg decodes from the disc's Cinepak files. On the emulated Windows 98 PC
+they were a little different. The sister game showed the same; it points to the emulated video card. That was not proven.

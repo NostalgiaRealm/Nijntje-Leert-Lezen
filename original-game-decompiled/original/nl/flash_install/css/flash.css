@@ -1,0 +1,10 @@
+A:link { color: #330099; background: #ffffff; }
+A:active { color: #990000; background: #ffffff; }
+A:visited { color: #666699; background: #ffffff; }
+A:hover { color: #990000; background: #ffffff; }
+
+BODY, P, LI, TD, TH, BLOCKQUOTE, DD, DT {
+  font-family: Geneva, Verdana, Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 115%;
+}

@@ -1,0 +1,26 @@
+{
+  "name": "nijntje-leert-lezen",
+  "productName": "Nijntje Leert Lezen",
+  "version": "1.0.0",
+  "description": "Nijntje Leert Lezen (2003): the original pages and Flash films in a browser, on Windows, Linux and macOS.",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/kit/serve.mjs",
+    "desktop": "electron .",
+    "desktop:linux": "electron-builder --linux --x64 --publish never",
+    "desktop:win": "electron-builder --win --x64 --publish never",
+    "desktop:mac": "node tools/kit/dist-mac.mjs",
+    "check:screens": "node tools/screens.mjs check docs/screens.json --out work/screens"
+  },
+  "author": "NostalgiaRealm",
+  "homepage": "https://games.nostalgiarealm.com/nijntjeleertlezen/",
+  "devDependencies": {
+    "electron": "44.9.2",
+    "electron-builder": "26.15.3",
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2"
+  }
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "id": "autorun",
+  "primary_location": "original/nl/autorun.exe",
+  "size": 104819,
+  "sha256": "d1030b5682a5a6a11d474ff3f5d8714647a1bc1c3397bbff51d9133f14003f66",
+  "group": "game",
+  "analysis_scope": "decompile"
+ }
+]
